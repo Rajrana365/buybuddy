@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account &amp; Data – BuyBuddy</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.12);
+      --accent-soft: rgba(59, 130, 246, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 16px 64px;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #60a5fa;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: #ffffff;
+    }
+    p, li {
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    ol, ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    li + li {
+      margin-top: 8px;
+    }
+    .highlight {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      color: #fecaca;
+      font-size: 14px;
+    }
+    .form-group {
+      margin-top: 14px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover {
+      opacity: 0.92;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    a {
+      color: #60a5fa;
+    }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="badge">BuyBuddy – All in One Shop</div>
+      <h1>Account &amp; Data Deletion</h1>
+      <p class="subtitle">App Package: <code>com.buyybuddy.app</code> &bull; Support: <a href="mailto:buddybuy25@gmail.com">buddybuy25@gmail.com</a></p>
+    </div>
+
+    <div class="card">
+      <h2>Option 1: Delete Your Account Directly in the App (Immediate)</h2>
+      <p>You can permanently delete your BuyBuddy account and associated data at any time inside the BuyBuddy Android app:</p>
+      <ol>
+        <li>Open the <strong>BuyBuddy</strong> app and sign in to your account.</li>
+        <li>Go to the <strong>Profile</strong> tab.</li>
+        <li>Scroll to the bottom and tap <strong>Delete Account</strong>.</li>
+        <li>Confirm your choice in the dialog (you may be asked to re-authenticate with Google for security).</li>
+      </ol>
+      <div class="highlight">
+        In-app deletion takes effect immediately and cannot be undone.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Option 2: Request Deletion via Web / Email</h2>
+      <p>If you no longer have access to the BuyBuddy app, you can request account and data deletion by submitting the form below or emailing <a href="mailto:buddybuy25@gmail.com?subject=Account%20Deletion%20Request%20%E2%80%93%20BuyBuddy">buddybuy25@gmail.com</a> from your registered Google email address.</p>
+
+      <form id="deletionForm" onsubmit="return sendDeletionEmail(event)">
+        <div class="form-group">
+          <label for="email">Registered Google Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="reason">Optional Note</label>
+          <textarea id="reason" name="reason" rows="3" placeholder="Optional details for your deletion request"></textarea>
+        </div>
+        <button type="submit" class="btn">Request Account Deletion via Email</button>
+      </form>
+      <p class="note">Verified email requests are processed and completed within <strong>7 business days</strong>.</p>
+    </div>
+
+    <div class="card">
+      <h2>What Data Is Deleted vs. Retained</h2>
+      <ul>
+        <li><strong>Deleted permanently:</strong> Your Firebase Authentication account (name, email address, profile photo URL, user ID), Firestore user records (<code>user_analytics</code> and <code>user_rewards</code>), and locally cached saved links and browsing history on your device.</li>
+        <li><strong>Anonymized / SDK data:</strong> Aggregated, non-identifying analytics or third-party SDK diagnostics (Firebase Analytics, OneSignal push tokens, Google Mobile Ads) are disassociated from your account and automatically expire according to each provider's retention schedule.</li>
+      </ul>
+    </div>
+
+    <footer>
+      &copy; 2026 BuyBuddy &bull; Questions? Contact <a href="mailto:buddybuy25@gmail.com">buddybuy25@gmail.com</a>
+    </footer>
+  </div>
+
+  <script>
+    function sendDeletionEmail(event) {
+      event.preventDefault();
+      var email = document.getElementById('email').value.trim();
+      var reason = document.getElementById('reason').value.trim();
+      var subject = encodeURIComponent('Account Deletion Request - BuyBuddy (com.buyybuddy.app)');
+      var body = encodeURIComponent(
+        'Hello BuyBuddy Support,\n\n' +
+        'Please permanently delete my BuyBuddy account and all associated data.\n\n' +
+        'Registered Google Email: ' + email + '\n' +
+        (reason ? 'Notes: ' + reason + '\n' : '') +
+        '\nThank you.'
+      );
+      window.location.href = 'mailto:buddybuy25@gmail.com?subject=' + subject + '&body=' + body;
+      return false;
+    }
+  </script>
+</body>
+</html>
+
